@@ -6,6 +6,12 @@
 
 ---
 
+## 🎨 Project Presentation
+Detailed visual architecture and overview can be found in our project presentation:
+**[View AWS Project Presentation on Canva](https://www.canva.com/design/DAGpf9vwl3c/Cdty4iv1ewZiUe4e7jKy8A/edit)**
+
+---
+
 ## Context: Significance During Operation Sindoor (May 2025)
 This project gained critical significance during **Operation Sindoor**, a high-intensity Indo-Pak military conflict in May 2025. This period was characterized by an unprecedented "Information War," where social media—particularly Reddit—became a primary battleground for:
 - **State-Sponsored Disinformation**: Massive campaigns involving fake profiles and deepfakes to influence public sentiment and spread military misinformation.
@@ -73,6 +79,7 @@ We propose a multi-stage, virality-aware, cloud-native framework for near real-t
 ## 📂 Project Structure
 
 ```bash
+├── AWSwork/                    # AWS Demo (Video) & Original ZIPs
 ├── data/                       # Dataset snapshots
 ├── docs/                       # Project documentation
 │   ├── concepts/               # High-level architecture (Project_Idea.pdf)
