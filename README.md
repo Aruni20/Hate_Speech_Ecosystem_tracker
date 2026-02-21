@@ -1,77 +1,99 @@
-# Mutual Fund Performance & Rating Classification
+# Near Real-Time Detection of Hate Speech, Misinformation & Bots on Reddit (India-Focused)
 
-A comprehensive data science project focused on predicting Morningstar ratings for European Mutual Funds using advanced feature engineering, dimensionality reduction, and gradient boosting techniques.
-
-## Project Overview
-The objective of this project is to analyze a dataset of over 30,000 mutual funds to predict their performance ratings (1-5). The project covers the entire machine learning pipeline: from complex data cleaning and multi-currency conversion to sophisticated feature engineering, handling class imbalance, and model optimization.
-
-## Key Features
-- **Extensive Data Cleaning**: Managed missing values via median/mode imputation and handled multi-currency fund sizes by converting all values to USD based on historical exchange rates.
-- **Advanced Feature Engineering**: Created over 20+ custom features including fund age, risk-category interactions, regional diversity scores, and sector exposure ratios.
-- **Principal Component Analysis (PCA)**: Applied PCA to highly correlated financial metrics (e.g., ROE vs. ROA, Management Fees vs. Ongoing Costs) to reduce multicollinearity while retaining 95%+ variance.
-- **Imbalance Handling**: Implemented **SMOTE** and **SMOTEENN** (SMOTE + Edited Nearest Neighbors) to address the significant skew in rating distributions.
-- **High-Performance Modeling**: Compared Random Forest, XGBoost, and LightGBM, achieving a peak accuracy of **~95%** with LightGBM.
-
-## Technology Stack
-- **Language**: Python 3.11
-- **Libraries**: 
-  - `Pandas`, `NumPy` (Data Manipulation)
-  - `Scikit-Learn` (Preprocessing, PCA, Tuning)
-  - `Imbalanced-Learn` (SMOTE, SMOTEENN)
-  - `Matplotlib`, `Seaborn` (Visualization)
-  - `XGBoost`, `LightGBM` (Gradient Boosting)
-
-##  Dataset Analysis
-The analysis utilizes the **Morningstar - European Mutual Funds** dataset, which includes:
-- **Financial Metrics**: Returns (1yr, 3yr, 5yr, 10yr), Ratios (P/E, P/B, PCF), and ESG Scores.
-- **Fund Metadata**: Inception dates, manager details, investment strategies, and benchmarks.
-- **Target Variable**: `rating` (Morningstar 1-5 star rating).
-
-## Workflow
-1. **Exploratory Data Analysis (EDA)**: Identified high-cardinality categorical features and heavily skewed numerical distributions.
-2. **Preprocessing**: 
-   - Dropped redundant identifiers (`isin`, `ticker`).
-   - Capped outliers using the **IQR method** to prevent model distortion.
-   - Applied **Label Encoding** for high-cardinality categorical data.
-3. **Dimensionality Reduction**: Used custom PCA components for feature pairs with correlation > 0.85.
-4. **Resampling**: Used SMOTEENN to generate synthetic minority samples and clean noisy overlaps in the decision boundary.
-5. **Model Evaluation**: Utilized 3-way splits (Train/Val/Test) to ensure robust generalization.
-
-## Key Insights
-1. **High Dimensionality & PCA**: The dataset contained a vast array of financial ratios and ESG factors. Feature selection and dimensionality reduction via **Principal Component Analysis (PCA)** were critical for effective modeling and managing multicollinearity.
-2. **Class Imbalance Management**: The target `rating` variable was significantly imbalanced. While **SMOTE** helped generate minority samples, **SMOTEENN** proved superior by also removing "noise" (overlapping points), creating a more distinct decision boundary between rating classes.
-3. **Non-Linear Interactions**: The model successfully captured complex interactions between fund categories, risk profiles, and sustainability variability, which are major drivers of non-linear rating distributions.
-4. **Resampling Logic**: By combining synthetic oversampling with cleaning (ENN), we maintained high accuracy across both majority and minority rating classes.
-
-## Algorithm Overview (Pseudocode)
-The project implemented several sophisticated algorithms to ensure data balance and predictive accuracy:
-
-### Data Balancing
-- **SMOTE**: Synthetically generates new minority class instances by interpolating between existing $k$-nearest neighbors.
-- **SMOTEENN**: A hybrid approach that first applies SMOTE to oversample and then uses **Edited Nearest Neighbors (ENN)** to prune samples that misclassify their neighbors, resulting in a cleaner dataset.
-
-### Machine Learning Models
-- **Random Forest**: An ensemble of decision trees using bagging and random feature selection.
-- **XGBoost**: A scalable, end-to-end gradient boosting system that uses second-order Taylor expansion for the loss function.
-- **LightGBM**: A fast, distributed gradient boosting framework that uses histogram-based algorithms and leaf-wise tree growth.
-  - *Parameters used*: `n_estimators=230`, `max_depth=2`, `learning_rate=0.1`, `subsample=0.8`.
-
-## Installation & Usage
-1. Clone the repository.
-2. Ensure the dataset `Morningstar - European Mutual Funds.csv` is in the root directory.
-3. Install dependencies:
-   ```bash
-   pip install pandas numpy scikit-learn matplotlib seaborn xgboost lightgbm imbalanced-learn
-   ```
-4. Run the Jupyter Notebook: `Team06_classificationProject (1).ipynb`.
-
-## References
-- **Dataset Source**: [Kaggle - European Funds Dataset from Morningstar](https://www.kaggle.com/datasets/stefanoleone992/european-funds-dataset-from-morningstar)
-- **Library Documentation**: [Scikit-Learn Official Site](https://scikit-learn.org)
-- **Financial Research**:
-  - [Trailing vs. Rolling Returns - ET Money](https://www.etmoney.com/learn/mutual-funds/annual-vs-trailing-vs-rolling-returns-meaning-calculation-importance/)
-  - [Morningstar Sustainability Rating Methodology](https://www.sustainalytics.com/investor-solutions/analytic-reporting-solutions/morningstar-sustainability-rating-for-funds)
-  - [Credit Rating Scale Interpretations](https://ratingagency.morningstar.com/PublicDocDisplay.aspx?i=%2b7cwsQ2XW8A%3d&m=i0Pyc%2bx7qZZ4%2bsXnymazBA%3d%3d&s=LviRtUKXqs8kml5dHt7FTeE2SZmY0Fvqd4iX49Mk%2f9UapyiFTEO6TA%3d%3d)
+**Presented By:**  
+**Alpha Group 8**  
+*LLM-Powered AI Pipeline with AWS Hate Speech detection*
 
 ---
-*Created as part of the Mutual Fund Classification Project - Team 06.*
+
+## Context: Significance During Operation Sindoor (May 2025)
+This project gained critical significance during **Operation Sindoor**, a high-intensity Indo-Pak military conflict in May 2025. This period was characterized by an unprecedented "Information War," where social media—particularly Reddit—became a primary battleground for:
+- **State-Sponsored Disinformation**: Massive campaigns involving fake profiles and deepfakes to influence public sentiment and spread military misinformation.
+- **Narrative Flooding**: Coordinated bot networks amplified divisive communal rhetoric, leading to a surge in Islamophobia and real-world security threats.
+- **Viral Harm**: Harmful narratives seeded on subreddits like r/IndiaSpeaks and r/unitedstatesofindia moved from fringe to mainstream in minutes, demanding a **near real-time monitoring ecosystem** rather than delayed post-hoc analysis.
+
+This framework was specifically designed to handle such high-stakes environments, where the speed of detection directly impacts the containment of systemic harm.
+
+## 1️⃣ Research Motivation
+Online hate speech does not emerge in isolation—it follows a progression: **Narrative Seeding → Viral Amplification → Normalization leading to Real-World Harm.**
+Most existing systems focus only on post-level classification, ignoring virality dynamics, coordinated bot amplification, and targeted community analysis. This work proposes a **multi-stage harm monitoring pipeline** that captures content risk, engagement risk, behavioral risk, and structural risk.
+
+## 2️⃣ Problem Statement
+The goal is to design a scalable, real-time, cloud-native framework capable of:
+- Detecting harmful posts and measuring virality risk.
+- Classifying comment-level hate speech using stacked ensembles.
+- Detecting bot amplification and identifying targeted communities.
+- **Infrastructure**: Fully deployed on AWS.
+
+## 3️⃣ Proposed Multi-Stage Framework
+
+### 🔹 Stage 1: LLM-Based Harmful Post Detection
+Early detection of controversial content using real-time Reddit API ingestion + LLM-based contextual classification with India-focused sociopolitical awareness.
+
+### 🔹 Stage 2: Virality-Aware Escalation
+Determines whether harmful content has significant amplification potential based on engagement velocity, comment growth rate, and subreddit propagation.
+
+### 🔹 Stage 3: Comment-Level Hate Speech Classification
+Uses a **Stacked ensemble classifier** (Base: LR, SVM, RF; Meta-learner: LR) on the HASOC dataset to capture conversational escalation.
+
+### 🔹 Stage 4: Behavioral & Targeted Harm Analysis
+- **Human vs Bot Detection**: Rule-based behavioral profiling (account age, karma, frequency).
+- **Targeted Group Identification**: NRC Emotion Lexicon + Unsupervised clustering to detect targeted groups and dominant emotional tones.
+
+## 4️⃣ AWS Cloud-Native Implementation
+- **Amazon S3**: Data Lake for persistent storage.
+- **AWS Lambda**: Serverless ingestion and orchestration.
+- **SageMaker / Bedrock**: LLM and ML model inference.
+- **AWS Glue + Crawler**: Schema management and data cataloging.
+- **Amazon Athena**: Query engine for ad-hoc analysis.
+- **Amazon QuickSight**: Visualization and metrics dashboard.
+
+## 5️⃣ Analytical Dashboard Insights
+Provides operational intelligence including:
+- Total posts and Harmful post volume (24h window).
+- Toxic comment ratios and suspected bot activity.
+- Hate speech vs. Karma levels and engagement trends over time.
+
+## 6️⃣ Key Research Contributions
+1. **Multi-Level Harm Detection**: Post, comment, user, and network levels.
+2. **Virality-Aware Risk Modeling**: Integrates engagement dynamics.
+3. **Bot Amplification Detection**: Identifies structural manipulation.
+4. **Targeted Group Clustering**: Moves beyond detection into specialized intelligence.
+
+## 7️⃣ Research Honesty & Limitations
+- Rule-based bot detection requires frequent updates for sophisticated actors.
+- NRC lexicon might miss nuances in multilingual Indian languages.
+- Sarcasm detection remains a significant technical challenge.
+
+## 🎓 Research Abstract
+We propose a multi-stage, virality-aware, cloud-native framework for near real-time detection of hate speech, misinformation, and coordinated bot amplification on Reddit. Deployed fully on AWS, the architecture enables scalable, real-time harm monitoring and actionable intelligence generation.
+
+---
+
+## 📂 Project Structure
+
+```bash
+├── data/                       # Dataset snapshots
+├── docs/                       # Project documentation
+│   ├── concepts/               # High-level architecture (Project_Idea.pdf)
+│   ├── presentations/          # Visual slide decks (Presentation.pdf)
+│   └── stages/                 # Stage descriptions & Classifier logic
+├── notebooks/                  # Model training and analysis
+│   └── pipeline.ipynb          # Core ML pipeline
+├── src/                        # Source code
+│   └── aws/                    # AWS Cloud-Native implementation
+│       ├── run_athena_queries/ # Lambda: Automated metrics extraction
+│       └── trigger_glue_crawler/# Lambda: Data cataloging orchestration
+└── README.md                   # Project overview
+```
+
+---
+
+### Team Members:
+- **Aruni Saxena**
+- **Deepanshi Acharya**
+- **Paarth Patel**
+- **Yashrajsinh Chudasama**
+
+---
+*Developed as part of the DAIICT VAC program.*
